@@ -5,8 +5,8 @@
  * Change a number here and all of them follow, so the page, the structured data
  * and the feed cannot disagree.
  *
- * Owner's decisions, 2026-10-29: every product sells online in packs of 100
- * stickers for $30.00 (the same $0.30 per sticker the site has always quoted),
+ * Owner's decisions, 2026-10-29: every product sells online from a minimum
+ * order of 100 stickers, starting from $0.30 per sticker (wording 2026-11-08),
  * free shipping to the US, UK, Canada and Australia, paid by PayPal invoice,
  * bank transfer, or cash on delivery for US and Canadian addresses. Nothing is
  * charged on the site; the team invoices by hand. Returns are defective only.
@@ -23,7 +23,7 @@ export const CURRENCY = 'USD';
 export const money = (n: number) => `$${n.toFixed(2)}`;
 export const PACK_PRICE_TEXT = PACK_PRICE.toFixed(2);
 export const UNIT_PRICE_TEXT = (PACK_PRICE / PACK_QTY).toFixed(2);
-/** The one price line every product page shows: "100 stickers: $30.00 ($0.30 each)". */
+/** Legacy price line, not shown on pages (they say "Starting from $0.30 per sticker"). */
 export const PRICE_LINE = `${PACK_QTY} stickers: ${money(PACK_PRICE)} ($${UNIT_PRICE_TEXT} each)`;
 
 /**
