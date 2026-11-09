@@ -102,9 +102,10 @@ export function productOffer(slug: string) {
   return {
     '@type': 'Offer',
     url: `${SITE}/${slug}/`,
-    price: PACK_PRICE_TEXT,
+    // Owner 2026-11-09: Google sees the per-sticker "Starting from" price, never the pack total.
+    price: UNIT_PRICE_TEXT,
     priceCurrency: CURRENCY,
-    eligibleQuantity: { '@type': 'QuantitativeValue', value: PACK_QTY, unitCode: 'H87' },
+    eligibleQuantity: { '@type': 'QuantitativeValue', minValue: PACK_QTY, unitCode: 'H87', unitText: 'sticker' },
     priceValidUntil: '2027-08-04',
     availability: 'https://schema.org/InStock',
     itemCondition: 'https://schema.org/NewCondition',
