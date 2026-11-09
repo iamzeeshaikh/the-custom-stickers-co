@@ -1,14 +1,14 @@
 /**
  * Google Merchant feed, built from the same catalog and the same src/data/order.ts
  * constants as the product pages, their Offer JSON-LD, the checkout and /api/order:
- * one item per product page, starting from $0.30 per sticker (MOQ 100), free shipping to the US, UK,
+ * one item per product page, 100 stickers for $30.00, free shipping to the US, UK,
  * Canada and Australia, defective-only returns.
  */
 export const prerender = true;
 
 import type { APIRoute } from 'astro';
 import { products } from '../data/products';
-import { SITE, BRAND, PACK_QTY, UNIT_PRICE_TEXT, SHIPPING, absImage } from '../data/order';
+import { SITE, BRAND, PACK_QTY, PACK_PRICE_TEXT, UNIT_PRICE_TEXT, SHIPPING, absImage } from '../data/order';
 
 const x = (s: unknown) =>
   String(s ?? '').replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' })[c] as string);
@@ -20,8 +20,8 @@ export const GET: APIRoute = () => {
       const imgs = p.images.slice(0, 6).map(absImage);
       return `  <item>
     <g:id>${x(`TCS-${p.slug}`.slice(0, 50))}</g:id>
-    <title>${x(p.name)}</title>
-    <description>${x(`${p.metaDescription} Minimum order (MOQ) ${PACK_QTY} stickers, starting from $${UNIT_PRICE_TEXT} per sticker, printed with your artwork after a free digital proof.`)}</description>
+    <title>${x(`${p.name}, Pack of ${PACK_QTY}`)}</title>
+    <description>${x(`${p.metaDescription} Sold in packs of ${PACK_QTY} stickers ($${UNIT_PRICE_TEXT} each), printed with your artwork after a free digital proof.`)}</description>
     <link>${SITE}/${x(p.slug)}/</link>
     <g:image_link>${x(imgs[0])}</g:image_link>${imgs
       .slice(1)
@@ -29,7 +29,8 @@ export const GET: APIRoute = () => {
       .join('')}
     <g:availability>in_stock</g:availability>
     <g:condition>new</g:condition>
-    <g:price>${UNIT_PRICE_TEXT} USD</g:price>
+    <g:price>${PACK_PRICE_TEXT} USD</g:price>
+    <g:multipack>${PACK_QTY}</g:multipack>
     <g:brand>${x(BRAND)}</g:brand>
     <g:identifier_exists>no</g:identifier_exists>
     <g:mpn>${x(p.slug)}</g:mpn>
@@ -46,7 +47,7 @@ ${SHIPPING.destinations.map((d) => `    <g:shipping><g:country>${d.code}</g:coun
 <channel>
   <title>${x(BRAND)}</title>
   <link>${SITE}/</link>
-  <description>Custom printed stickers and labels, minimum order ${PACK_QTY}.</description>
+  <description>Custom printed stickers and labels, sold in packs of ${PACK_QTY}.</description>
 ${items}
 </channel>
 </rss>
