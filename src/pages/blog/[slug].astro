@@ -7,6 +7,7 @@ import Footer from '../../components/Footer.astro';
 import WhatsAppButton from '../../components/WhatsAppButton.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { blogPosts, getBlogPost } from '../../data/blogPosts';
+import { imgFull, imgSrcset } from '../../lib/img';
 
 export async function getStaticPaths() {
   return blogPosts.map((post) => ({ params: { slug: post.slug } }));
@@ -17,6 +18,7 @@ const post = getBlogPost(slug!);
 if (!post) return Astro.redirect('/blog/');
 
 const url = `https://thecustomstickers.co/blog/${post.slug}/`;
+const ogImage = post.image ?? '/images/og-default.jpg';
 const related = post.related.map((s) => getBlogPost(s)).filter(Boolean);
 
 const dateFmt = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -28,6 +30,7 @@ const articleSchema = {
   description: post.metaDescription,
   datePublished: post.date,
   dateModified: post.date,
+  image: `https://thecustomstickers.co${ogImage}`,
   mainEntityOfPage: url,
   author: { '@type': 'Organization', name: 'The Custom Stickers' },
   publisher: { '@type': 'Organization', name: 'The Custom Stickers', url: 'https://thecustomstickers.co' },
@@ -43,7 +46,7 @@ const faqSchema = {
   })),
 };
 ---
-<Layout title={post.metaTitle} description={post.metaDescription} canonical={url}>
+<Layout title={post.metaTitle} description={post.metaDescription} canonical={url} ogImage={ogImage}>
   <Header slot="header" />
   <WhatsAppButton />
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
@@ -64,6 +67,20 @@ const faqSchema = {
 
   <section class="content-page">
     <div class="container blog-body">
+      <div class="blog-article">
+      {post.image && (
+        <img
+          class="blog-featured"
+          src={imgFull(post.image)}
+          srcset={imgSrcset(post.image)}
+          sizes="(max-width: 800px) 100vw, 760px"
+          alt={post.imageAlt ?? post.title}
+          width="1000"
+          height="1000"
+          decoding="async"
+        />
+      )}
+      {post.lead && <div class="blog-prose blog-lead" set:html={post.lead} />}
       {post.sections.map((section) => (
         <div class="blog-section">
           <h2>{section.heading}</h2>
@@ -86,6 +103,7 @@ const faqSchema = {
             </div>
           ))}
         </div>
+      </div>
       </div>
 
       <div class="mat-cta-box">
@@ -121,7 +139,16 @@ const faqSchema = {
   .blog-prose :global(p) { color: var(--gray-700, #374151); line-height: 1.8; margin-bottom: 14px; font-size: 1.02rem; }
   .blog-prose :global(a) { color: var(--primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .blog-prose :global(a:hover) { color: #ea580c; }
-  .blog-bullets { margin: 4px 0 8px; padding-left: 22px; }
+  .blog-featured { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; margin-bottom: 32px; }
+  .blog-lead { margin-bottom: 32px; }
+  .blog-prose :global(h3) { font-size: 1.2rem; margin: 22px 0 10px; color: var(--gray-900, #111); }
+  .blog-prose :global(ul), .blog-prose :global(ol) { margin: 4px 0 16px; padding-left: 22px; }
+  .blog-prose :global(ul) { list-style: disc; }
+  .blog-prose :global(ol) { list-style: decimal; }
+  .blog-prose :global(li) { color: var(--gray-700, #374151); line-height: 1.7; margin-bottom: 8px; }
+  .blog-prose :global(table) { font-size: 0.95rem; margin: 8px 0 20px; }
+  .blog-prose :global(td) { color: var(--gray-700, #374151); line-height: 1.5; vertical-align: top; }
+  .blog-bullets { list-style: disc; margin: 4px 0 8px; padding-left: 22px; }
   .blog-bullets li { color: var(--gray-700, #374151); line-height: 1.7; margin-bottom: 8px; }
   .faq-list { display: grid; gap: 14px; }
   .faq-item { border: 1px solid var(--gray-200, #e5e7eb); border-radius: 14px; padding: 18px 20px; }

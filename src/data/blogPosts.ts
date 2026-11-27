@@ -1,6 +1,11 @@
 // Blog posts for The Custom Stickers. Section `body` is HTML (rendered with
 // set:html) and may contain ONE contextual internal link per section — the site
 // owner's one-link-per-heading rule. Targets use trailing-slash product URLs.
+//
+// A section body may also hold <ul>, <ol>, <table> and <h3>; the post page
+// styles them. `image` is an existing product photo under /images (the .jpg
+// path, as in products.ts): it becomes the featured image, og:image and the
+// BlogPosting image. Posts without one fall back to the site default.
 
 export type BlogSection = {
   heading: string;
@@ -18,6 +23,9 @@ export type BlogPost = {
   date: string; // ISO
   readTime: string;
   intro: string;
+  lead?: string; // HTML; optional opening paragraph(s) shown before the first heading
+  image?: string; // e.g. "/images/custom-vinyl-stickers/1.jpg"
+  imageAlt?: string;
   sections: BlogSection[];
   faq: { q: string; a: string }[];
   related: string[];
@@ -255,6 +263,103 @@ export const blogPosts: BlogPost[] = [
       { q: "Can I combine finishes, like matte with a gloss highlight?", a: "Yes. Spot-gloss over a matte base — glossing only a logo or key element — is a popular premium effect that adds contrast and a tactile highlight without making the whole sticker shiny." },
     ],
     related: ["how-to-choose-the-right-sticker-material", "waterproof-and-outdoor-stickers-guide"],
+  },
+  {
+    slug: "embossed-vs-debossed-vs-foil-stickers",
+    title: "Embossed vs Debossed vs Foil Stickers: How They Differ",
+    metaTitle: "Embossed vs Debossed vs Foil Stickers: How They Differ",
+    metaDescription:
+      "Embossing raises a design, debossing sinks it and foil adds metal shine. See how each finish is made, which label stocks hold it and how to set up artwork.",
+    excerpt:
+      "Embossed, debossed and foil stamped labels get lumped together, but they are three different processes with different artwork rules. Here is how to tell them apart and pick one.",
+    badge: "Finishes",
+    date: "2026-11-27",
+    readTime: "9 min read",
+    intro:
+      "You want a label that feels expensive in the hand, and every printer you ask uses a different word for it: embossed, debossed, foil stamped, raised, 3D. The terms get mixed up constantly, and ordering the wrong one means a flat shiny sticker when you wanted texture, or a subtle texture when you wanted shine.",
+    lead: `<p>This post explains what each process physically does to a label, how the tooling works, which sticker stocks hold a raised design, and how to prepare artwork so the detail survives the press. It finishes with a short checklist to run through before you ask for a quote.</p>`,
+    image: "/images/die-cut-labels/1.jpg",
+    imageAlt: "Badge-design paper label with one corner peeled away from its backing",
+    sections: [
+      {
+        heading: "What embossing, debossing and foil stamping actually do",
+        body: `<p>All three are finishing steps that happen after the ink is down, and all three use a shaped metal die pressed into the label. What changes is the direction of the press and whether anything is transferred onto the surface.</p>
+        <ul><li><strong>Embossing</strong> pushes the design up from behind, so your logo stands proud of the label face. You can feel it with a fingertip and see it by the shadow it throws.</li><li><strong>Debossing</strong> is the reverse. The die presses down from the front and the design sits below the surface, like a letterpress impression.</li><li><strong>Foil stamping</strong> uses heat and pressure to bond a thin metallic or pigmented film onto the label. On its own it is flat. It adds shine, not height.</li></ul>
+        <p>The confusion comes from the fact that foil and embossing are so often used together. A gold seal on a certificate is usually both: foil for the metal look, emboss for the relief. When you ask for "embossed gold stickers", make sure you and the printer agree on whether you mean raised, shiny or raised and shiny.</p>`,
+      },
+      {
+        heading: "How a raised label is made",
+        body: `<p>Embossing needs two matched tools: a die carrying your design and a counter that mirrors it. The label stock sits between them and is squeezed into shape. For a deboss the arrangement is flipped so the design is driven into the face instead of out of it.</p>
+        <p>The die metal matters more than most buyers realize. Magnesium is the low-cost choice for short, simple, single-level jobs, but it is soft and wears. Copper is harder, holds finer detail and is commonly rated for runs in the region of 100,000 impressions. Brass is the hardest of the three and is the metal used for multi-level and sculpted dies, where the design rises to several heights or has rounded contours. The <a href="https://fsea.com/designing-with-specialty-initiatives/" target="_blank" rel="noopener">Foil &amp; Specialty Effects Association</a> publishes designer resources on these processes if you want to go further into the tooling.</p>
+        <p>A typical job runs in this order:</p>
+        <ol><li>Your artwork is separated into layers: one for print, one for the emboss, one for foil if there is any.</li><li>The die is etched or machined from the emboss layer, and a counter is made to match it.</li><li>The labels are printed and any coating is applied.</li><li>Foil is stamped, if the design has it.</li><li>The stock is pressed between die and counter to raise or sink the design.</li><li>The labels are cut to shape and finished on sheets or rolls.</li></ol>
+        <p>Embossing sits near the end for a reason. Anything that flattens the sheet afterwards, including heavy lamination pressure, would undo the relief.</p>`,
+      },
+      {
+        heading: "Blind, registered and combination embossing",
+        body: `<p>Once you know you want relief, there are three ways to use it, and they look very different on a finished label.</p>
+        <h3>Blind emboss</h3>
+        <p>A blind emboss has no ink and no foil on the raised area. The design is made of light and shadow alone. It is the quietest of the three and it suits a monogram or pattern on a plain stock. It is also the least forgiving: small text that would read fine in print can vanish, because there is nothing but a soft shadow to define it.</p>
+        <h3>Registered emboss</h3>
+        <p>Here the raised area lines up with something printed or foiled, such as a logo printed in black and then lifted. Registration between print and die is never perfect, so designs with hairline outlines around the raised shape will show any drift. Give the printed shape a little weight and the eye forgives small shifts.</p>
+        <h3>Combination foil emboss</h3>
+        <p>A combination die foils and raises in a single hit, which keeps the two perfectly aligned. This is the classic seal look, and it is how most <a href="/embossed-gold-foil-stickers/">raised gold foil seal stickers</a> get their crisp edge. The trade-off is that everything raised by that die is also foiled, so you cannot mix blind and foiled relief from one tool.</p>`,
+      },
+      {
+        heading: "Embossed, debossed and foil compared",
+        body: `<p>If you only read one part of this post, make it this table. It covers the choices most label buyers are actually weighing.</p>
+        <table><thead><tr><th>Finish</th><th>What you see and feel</th><th>Suits</th><th>Watch out for</th></tr></thead><tbody><tr><td>Blind emboss</td><td>Raised design, no shine, visible by shadow</td><td>Monograms, patterns, minimal brands</td><td>Fine text disappears, weak on dark glossy stock</td></tr><tr><td>Deboss</td><td>Design pressed below the surface</td><td>Thick textured papers, letterpress look</td><td>Needs a stock with enough body to take the impression</td></tr><tr><td>Flat foil stamp</td><td>Metallic or pigment shine, no height</td><td>Logos, borders, small type in metal</td><td>Large solid foil areas show surface flaws</td></tr><tr><td>Foil emboss</td><td>Raised and metallic together</td><td>Seals, crests, premium product labels</td><td>Needs bold artwork and a custom die</td></tr></tbody></table>
+        <p>My rule of thumb: pick blind emboss when the brand is quiet, flat foil when you need small metallic detail, and foil emboss when the label is the hero of the pack.</p>`,
+      },
+      {
+        heading: "Which label stocks hold an emboss",
+        body: `<p>A raised design only lasts if the material keeps the shape it was pressed into. Paper does this well because its fibers are permanently bent and compressed by the die. Uncoated and lightly coated papers with some thickness give the deepest, cleanest relief, which is why <a href="/embossed-paper-stickers/">embossed paper labels with raised texture</a> are the standard choice for craft, wellness and gift packaging.</p>
+        <p>Plastic films are a different story. Vinyl and polypropylene have shape memory, so a pressed design tends to relax back toward flat over time, and thin films have little body to raise in the first place. Foil-faced papers hold relief well because the paper base does the work while the metal layer supplies the shine.</p>
+        <p>Before you settle on a stock, think about these points:</p>
+        <ul><li><strong>Moisture.</strong> Paper is not waterproof. An embossed paper label belongs on dry goods, boxes, jars kept in a cupboard and stationery, not on a bottle that sits in an ice bucket.</li><li><strong>Surface.</strong> Relief shows best on a smooth, rigid surface. Wrapped around a tight curve, a raised area can crease.</li><li><strong>Color of the stock.</strong> Blind embossing reads clearly on white, cream and kraft tones. On black it works best with a matte face and strong side lighting.</li><li><strong>Storage.</strong> Tight rolls and heavy stacks press on the relief. Store finished labels loosely and out of heat.</li></ul>`,
+      },
+      {
+        heading: "Artwork rules for raised and foiled designs",
+        body: `<p>Embossing rewards bold shapes and punishes fussy ones. The die has a sloped edge, so every raised line is a little wider at the base than at the top, and two lines placed too close together merge into one ridge. Printers publish slightly different minimums, but the working numbers below are a safe starting point.</p>
+        <ul><li>Keep raised lines at 2 pt or thicker. Some shops accept 1 pt for a registered emboss, but blind work needs more.</li><li>Keep text at 8 pt or larger, in a sturdy typeface. Thin serifs and light weights fill in or break up.</li><li>Leave clear space between raised elements, at least as wide as the lines themselves.</li><li>Hold the emboss about 1/8 inch away from the cut edge so the die does not distort the label outline.</li><li>Supply the emboss and foil areas as solid vector shapes on their own named layers, at 100 percent black, with no gradients or tints.</li></ul>
+        <p>Foil alone can carry finer detail than an emboss, because nothing has to be physically stretched. Even so, tiny reversed-out type inside a solid foil block tends to plug. If your logo has a delicate version and a bold version, send the bold one. The general file requirements in the <a href="/artwork-guidelines/">sticker artwork setup guidelines</a> still apply to the printed layer.</p>
+        <p>One more practical point: a die is made for one design at one size. If you resize the logo later, the old tool will not fit, so lock the dimensions before the die is ordered.</p>`,
+      },
+      {
+        heading: "Flat metallic and raised-print alternatives",
+        body: `<p>Sometimes a true emboss is the wrong tool. If the label has to survive water, flex around a squeeze tube or carry a lot of small type, you can get most of the premium effect another way.</p>
+        <p>Metallic film stocks give you an all-over gold, silver or chrome base that is printed with normal inks, so any part of the design can be left to shine. There is no die involved and fine detail is not a problem. For wet or handled products, <a href="/metallic-stickers/">gold and silver metallic film stickers</a> are usually the safer pick than foil on paper.</p>
+        <p>The other route is built-up print, often sold as "3D" or raised effect. Instead of pressing the stock, the printer lays down a thick clear coating over selected areas so they stand slightly above the surface and catch the light. It feels different from a pressed emboss, glossier and more like a bead of resin, and the back of the label stays flat. It works on films, which a pressed emboss struggles with. Ask which method a supplier means when they say embossed, because the two do not look alike.</p>`,
+      },
+      {
+        heading: "Where each finish earns its place",
+        body: `<p>Match the finish to the job the label has to do, not to what looked good on someone else's pack.</p>
+        <p>Certificates, awards and legal documents are the home ground of the foil embossed seal, because the relief is hard to photocopy convincingly and people associate it with authenticity. Candle, soap, tea and chocolate brands lean on blind or tinted embossing over uncoated paper, where restraint is the whole point. Spirits and cosmetics often combine a printed label with a small foiled and raised crest, so the expensive tooling is concentrated on one detail.</p>
+        <p>Debossing shows up less on stickers than on cartons and cards, since most label papers are thinner than board. If you love the pressed-in look, ask for a heavier textured stock and expect a shallow impression.</p>
+        <p>If shine matters more to you than texture, compare the options in our rundown of <a href="/blog/sticker-finishes-glossy-matte-and-holographic/">glossy, matte and holographic finishes</a> before paying for a die you may not need.</p>`,
+      },
+      {
+        heading: "Before you order: a short checklist",
+        body: `<p>Run through these questions and you will have everything a printer needs to price the job properly.</p>
+        <ul><li>Do you want height, shine or both?</li><li>Will the label meet water, oil, refrigeration or heavy handling?</li><li>What surface is it going on, and is it flat or curved?</li><li>Is your artwork bold enough, with lines at 2 pt or more and text at 8 pt or more?</li><li>Is the size final, so the die only has to be made once?</li><li>Is this a one-time run or a design you will reorder? Repeat use is where a harder die pays for itself.</li></ul>
+        <p>Send those answers with your vector file when you <a href="/get-a-quote/">request a custom sticker quote</a>, and say plainly which parts of the design should be raised, foiled or left flat.</p>`,
+      },
+    ],
+    faq: [
+      { q: "What is the difference between embossed and debossed stickers?", a: "An embossed sticker has the design pushed up so it stands above the label surface. A debossed sticker has the design pressed down below it. Both use a metal die and pressure, and the choice is about the look you prefer and how thick the stock is." },
+      { q: "Is foil stamping the same as embossing?", a: "No. Foil stamping bonds a thin metallic or colored film to the surface with heat and pressure and leaves it flat. Embossing changes the shape of the material itself. They are often combined, which is why the two terms get used as if they meant the same thing." },
+      { q: "Can vinyl stickers be embossed?", a: "Vinyl and other plastic films do not hold a pressed emboss as well as paper, because the film tends to relax back toward its flat shape. If you need a waterproof sticker with a raised feel, a built-up clear coating over selected areas is the more reliable route. A metallic film stock is another way to get a premium look on vinyl." },
+      { q: "Are embossed stickers waterproof?", a: "Embossed paper stickers are not waterproof, because the paper face absorbs moisture and the relief softens when wet. They are best kept to dry, indoor uses such as boxes, bags, stationery and certificates. For damp conditions, choose a film-based sticker and a different premium finish." },
+      { q: "What does blind embossing mean?", a: "Blind embossing is a raised design with no ink or foil on it. The image is visible only through the shadows the relief creates. It gives a subtle, tone-on-tone result and needs bolder artwork than a printed or foiled emboss." },
+      { q: "What are 3D embossed stickers?", a: "The phrase is used for two different things. Sometimes it means a true multi-level or sculpted emboss pressed into paper, and sometimes it means a thick clear coating printed over parts of the design to raise them. Ask the supplier which one they mean, and ask for a photo of a finished sample taken at an angle." },
+      { q: "Can I write on an embossed label?", a: "You can write on the flat, unfoiled areas of an uncoated paper label with a ballpoint or pencil. Writing across the raised area is awkward, and pressing hard can flatten it. Foiled areas do not take most pens well, so leave a plain panel if the label needs a date or batch number." },
+      { q: "Do embossed stickers show on the back?", a: "A pressed emboss pushes the material from behind, so the back of the label face carries a mirror image of the design. Once the sticker is applied, the adhesive side is hidden and this does not matter. On a thin stock applied to glass, you may see a faint outline from the reverse side." },
+      { q: "What colors of foil can be used with embossing?", a: "Gold and silver are the most requested, but foils are also made in copper, rose gold, black, white, colored metallics and holographic patterns. A clear or pearl foil over an emboss gives a gloss highlight without a metallic look. Availability varies by printer, so confirm the shade against a physical swatch if the match matters." },
+      { q: "Will an embossed sticker flatten over time?", a: "On paper, the relief is permanent under normal handling, but it can be crushed by heavy stacking, tight rolling or pressing hard during application. Apply embossed labels by smoothing the flat areas and working around the raised design. Heat and humidity in storage also soften the shape." },
+      { q: "Can embossing be added to a sticker I already have printed?", a: "It is possible in principle, since embossing is done after printing, but the die has to register exactly with the printed design and the stock has to suit the process. In practice it is cleaner to plan print, foil and emboss together as one job. Stickers that are already laminated or cut are poor candidates." },
+      { q: "Does foil on a paper label stop it being recycled?", a: "Industry studies commissioned by the Foil and Specialty Effects Association report that foil decorated paper and board did not cause problems in a common repulping process. Whether a labeled pack is accepted still depends on your local recycling facility and on the adhesive and the item the label is stuck to. Check local guidance before making any claim on your packaging." },
+    ],
+    related: ["sticker-finishes-glossy-matte-and-holographic", "how-to-choose-the-right-sticker-material"],
   },
 ];
 
