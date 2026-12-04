@@ -74,7 +74,7 @@ const productSchema = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Product",
   "name": product.name,
-  "description": product.metaDescription,
+  "description": product.merchantDescription ?? product.metaDescription,
   "image": imgs.map(img => absImage(img)),
   "sku": product.slug,
   "brand": { "@type": "Brand", "name": BRAND },

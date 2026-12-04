@@ -21,7 +21,7 @@ export const GET: APIRoute = () => {
       return `  <item>
     <g:id>${x(`TCS-${p.slug}`.slice(0, 50))}</g:id>
     <title>${x(`${p.name}, Pack of ${PACK_QTY}`)}</title>
-    <description>${x(`${p.metaDescription} Sold in packs of ${PACK_QTY} stickers ($${UNIT_PRICE_TEXT} each), printed with your artwork after a free digital proof.`)}</description>
+    <description>${x(`${p.merchantDescription ?? p.metaDescription} Sold in packs of ${PACK_QTY} stickers ($${UNIT_PRICE_TEXT} each), printed with your artwork after a free digital proof.`)}</description>
     <link>${SITE}/${x(p.slug)}/</link>
     <g:image_link>${x(imgs[0])}</g:image_link>${imgs
       .slice(1)

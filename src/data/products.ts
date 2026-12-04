@@ -14,6 +14,8 @@ export interface Product {
   // entry. Set this when you materially update a single product's content;
   // otherwise it falls back to the global LASTMOD in sitemap.xml.ts.
   updated?: string;
+  // Frozen Merchant feed / Product JSON-LD description when it must differ from metaDescription.
+  merchantDescription?: string;
 }
 
 function getImages(folder: string, count: number, prefix: string = ''): string[] {
@@ -1212,7 +1214,8 @@ export const products: Product[] = [
   },
   {
     slug: 'personalised-pizza-box-stickers',
-    name: 'Personalised Pizza Box Stickers',
+    name: 'Personalized Pizza Box Stickers',
+    updated: '2026-12-04',
     folder: 'personalised-pizza-box-stickers',
     title: 'Custom Pizza Box Stickers | Pizzeria Branding Labels',
     metaDescription: 'Custom pizza box stickers for pizzerias, food trucks, and restaurant branding. Grease-resistant labels for pizza box packaging.',
@@ -1225,12 +1228,15 @@ export const products: Product[] = [
   },
   {
     slug: 'personalised-sweet-cone-stickers',
-    name: 'Personalised Sweet Cone Stickers',
+    name: 'Personalized Sweet Cone Stickers',
+    updated: '2026-12-04',
     folder: 'personalised-sweet-cone-stickers',
     title: 'Custom Sweet Cone Stickers | Candy & Treat Bag Labels',
-    metaDescription: 'Personalised sweet cone stickers for candy buffets, party bags, and confectionery businesses. Beautiful designs for sweet treats.',
+    metaDescription: 'Personalized sweet cone stickers for candy buffets, party bags, and confectionery businesses. Beautiful designs for sweet treats.',
+    // Merchant feed + Product JSON-LD description kept as approved for Merchant (changing it needs a separate owner OK).
+    merchantDescription: 'Personalised sweet cone stickers for candy buffets, party bags, and confectionery businesses. Beautiful designs for sweet treats.',
     h1: 'Custom Sweet Cone Stickers – Perfect Party Treat Labels',
-    intro: 'Make your sweet cones and party treats extra special with personalised sweet cone stickers. Perfect for weddings, birthdays, and candy businesses.',
+    intro: 'Make your sweet cones and party treats extra special with personalized sweet cone stickers. Perfect for weddings, birthdays, and candy businesses.',
     category: 'food',
     featured: false,
     relatedSlugs: ['christmas-candy-stickers','cake-stickers','bakery-stickers','packaging-labels'],

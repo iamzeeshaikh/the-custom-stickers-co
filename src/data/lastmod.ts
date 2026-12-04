@@ -5,6 +5,7 @@
 //   2026-11-02  d0619c7  city pages: per-sticker price wording
 //   2026-11-08  e931c3a  product pages: minimum-order wording
 //   2026-12-04  index fix: thin product, city and blog pages rewritten
+//   2026-12-04  US spelling: "Personalized" product names (2 products + pages that list them)
 export const FAQ_PASS = '2026-10-17';
 export const CITY_DEFAULT = '2026-11-02';
 export const PRODUCT_DEFAULT = '2026-11-08';
@@ -29,6 +30,11 @@ export const LASTMOD_BY_PATH: Record<string, string> = {
   '/blog/die-cut-vs-kiss-cut-stickers/': INDEX_FIX,
   '/blog/custom-stickers-for-product-packaging-and-branding/': INDEX_FIX,
   '/blog/sticker-finishes-glossy-matte-and-holographic/': INDEX_FIX,
+  '/bakery-stickers/': INDEX_FIX,
+  '/cake-stickers/': INDEX_FIX,
+  '/christmas-candy-stickers/': INDEX_FIX,
+  '/burger-branding-stickers/': INDEX_FIX,
+  '/sitemap-page/': INDEX_FIX,
 };
 
 export function lastmodFor(path: string, fallback: string): string {
