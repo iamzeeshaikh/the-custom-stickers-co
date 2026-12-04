@@ -9,6 +9,7 @@ import QuoteForm from './QuoteForm.astro';
 import type { LocationState, LocationCity } from '../data/locations';
 import { pickLinkTargets, anchorFor, seedNum, stateUrl, cityUrl } from '../data/locations';
 import { products } from '../data/products';
+import cityGuides from '../data/cityGuides.json';
 
 interface Props { state: LocationState; city: LocationCity }
 const { state, city } = Astro.props;
@@ -74,7 +75,20 @@ const surfaces = [
   'Cars, bumpers, helmets, and gear',
 ];
 
-const faqs: [string, string][] = [
+// Hand-written local guide (2026-12-04) for city pages Google crawled but did
+// not index: own buying guide, table, numbered plan and ten own FAQs, which
+// replace the shared templated FAQs below.
+type CityGuide = {
+  heading: string;
+  paragraphs: string[];
+  tableHeading: string;
+  table: { head: string[]; rows: string[][] };
+  stepsHeading: string;
+  steps: string[];
+  faqs: { q: string; a: string }[];
+};
+const guide = (cityGuides as Record<string, CityGuide>)[`${state.slug}/${city.slug}`];
+const templateFaqs: [string, string][] = [
   [`Do you print custom stickers for ${city.name} businesses?`, city.faqCityAnswer],
   [`What is the minimum order for ${city.name} brands?`, `The minimum order (MOQ) is 100 stickers, starting from $0.30 per sticker with free shipping, so small ${city.name} brands, bands, and makers can start without a big commitment. For larger runs, tell us your target quantity and we'll send exact pricing.`],
   [`Can I get die cut stickers cut to my own shape?`, `Yes. Our die cut stickers are cut precisely around your artwork's outline with no borders or wasted space — ideal for logos, characters, mascots, and any custom shape.`],
@@ -87,6 +101,9 @@ const faqs: [string, string][] = [
   [`Do you print stickers for events, bands, and merch?`, `Absolutely. Die cut and holographic stickers are a top-selling, low-cost merch item, and we regularly print for ${city.name} bands, festivals, pop-ups, and events — from small batches to large runs.`],
   [`How fast can you ship stickers to ${city.name}?`, `Most orders print and ship on a quick turnaround, and we deliver to every ${city.name} ZIP code. If you have an event or launch deadline, tell us and we'll confirm timing up front.`],
 ];
+const faqs: [string, string][] = guide
+  ? [[templateFaqs[0][0], templateFaqs[0][1]], ...guide.faqs.map((f) => [f.q, f.a] as [string, string])]
+  : templateFaqs;
 
 const schema = JSON.stringify([
   {
@@ -178,6 +195,21 @@ const schema = JSON.stringify([
     </div>
   </section>
 
+  {guide && (
+    <section class="loc-section">
+      <div class="container loc-narrow">
+        <h2>{guide.heading}</h2>
+        {guide.paragraphs.map((p) => <p set:html={p} />)}
+        <h3 class="loc-h3">{guide.tableHeading}</h3>
+        <div class="loc-table-wrap">
+          <table class="loc-table">
+            <thead><tr>{guide.table.head.map((h) => <th>{h}</th>)}</tr></thead>
+            <tbody>{guide.table.rows.map((row) => <tr>{row.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  )}
   <!-- Use cases -->
   <section class="loc-section">
     <div class="container loc-narrow">
@@ -214,12 +246,23 @@ const schema = JSON.stringify([
   <section class="loc-section">
     <div class="container">
       <span class="badge">Simple Process</span>
+      {guide ? (
+        <>
+          <h2>{guide.stepsHeading}</h2>
+          <ol class="loc-plan">
+            {guide.steps.map((step) => <li>{step}</li>)}
+          </ol>
+        </>
+      ) : (
+      <>
       <h2>How Ordering Stickers in {city.name} Works</h2>
       <div class="loc-steps">
         <div class="loc-step"><span class="loc-step-n">1</span><h3>Send your artwork &amp; get a quote</h3><p>Upload your design and quantity for a fast, free quote. Not print-ready? We'll help clean it up.</p></div>
         <div class="loc-step"><span class="loc-step-n">2</span><h3>Approve your free proof</h3><p>We send a digital proof showing size, color, and the die-cut line. Nothing prints until you say go.</p></div>
         <div class="loc-step"><span class="loc-step-n">3</span><h3>We print &amp; ship to {city.name}</h3><p>Your stickers print on premium waterproof vinyl and ship fast to your {city.name} address.</p></div>
       </div>
+      </>
+      )}
       <p class="loc-note">New to print files? Our guide to <a href="/artwork-guidelines/">preparing print-ready sticker artwork</a> walks you through sizes, bleed, and formats.</p>
     </div>
   </section>
@@ -364,4 +407,9 @@ const schema = JSON.stringify([
     .loc-cards, .loc-surfaces, .loc-why { grid-template-columns: minmax(0, 1fr); }
     .loc-strip-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
   }
+  .loc-table-wrap { overflow-x: auto; margin-top: 12px; }
+  .loc-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  .loc-table th, .loc-table td { border: 1px solid var(--gray-200, #e5e7eb); padding: 10px 12px; text-align: left; vertical-align: top; }
+  .loc-table th { background: var(--light-bg, #f9fafb); color: var(--dark, #111827); font-weight: 700; }
+  .loc-plan { margin: 16px 0 0; padding-left: 1.4rem; display: grid; gap: 10px; line-height: 1.7; }
 </style>

@@ -37,7 +37,7 @@ export const products: Product[] = [
     intro: 'Stand out with custom die cut stickers crafted to match your exact design shape. No borders, no waste — just your artwork, cut perfectly.',
     category: 'core',
     featured: true,
-    relatedSlugs: ['custom-die-cut-stickers','die-cut-vinyl-stickers','die-cut-clear-stickers','die-cut-logo-stickers','die-cut-waterproof-stickers'],
+    relatedSlugs: ['custom-die-cut-stickers','die-cut-vinyl-stickers','die-cut-clear-stickers','die-cut-logo-stickers','holographic-die-cut-stickers','die-cut-waterproof-stickers'],
     images: ['/images/die-cut-stickers/1.jpg','/images/die-cut-stickers/2.jpg','/images/die-cut-stickers/3.jpg','/images/die-cut-stickers/4.jpg','/images/die-cut-stickers/5.jpg','/images/die-cut-stickers/6.jpg'],
   },
   {
@@ -50,7 +50,7 @@ export const products: Product[] = [
     intro: 'Our custom vinyl stickers are printed on durable waterproof vinyl that withstands rain, sun, and everyday wear. Perfect for any surface.',
     category: 'core',
     featured: true,
-    relatedSlugs: ['die-cut-stickers','waterproof-stickers','outdoor-stickers','custom-sticker-printing'],
+    relatedSlugs: ['die-cut-stickers','waterproof-stickers','outdoor-stickers','custom-sticker-printing','pro-cut-vinyl-stickers'],
     images: ['/images/custom-vinyl-stickers/1.jpg','/images/custom-vinyl-stickers/2.jpg','/images/custom-vinyl-stickers/3.jpg','/images/custom-vinyl-stickers/4.jpg'],
   },
   {
@@ -167,7 +167,7 @@ export const products: Product[] = [
     intro: 'Transform your vehicle with custom car stickers printed on premium outdoor vinyl. UV-resistant and weatherproof for lasting results.',
     category: 'vehicle',
     featured: false,
-    relatedSlugs: ['bumper-stickers','die-cut-decals','outdoor-stickers','window-stickers'],
+    relatedSlugs: ['bumper-stickers','die-cut-decals','outdoor-stickers','window-stickers','pro-cut-vinyl-stickers'],
     images: ['/images/car-stickers/1.jpg','/images/car-stickers/2.jpg','/images/car-stickers/3.jpg'],
   },
   {
@@ -310,7 +310,7 @@ export const products: Product[] = [
     intro: 'Our custom window stickers are designed specifically for glass surfaces. Choose static cling for removable applications or adhesive for permanent displays.',
     category: 'core',
     featured: false,
-    relatedSlugs: ['car-stickers','indoor-stickers','custom-clear-stickers','die-cut-decals'],
+    relatedSlugs: ['car-stickers','indoor-stickers','custom-clear-stickers','die-cut-decals','transfer-stickers'],
     images: ['/images/window-stickers/1.jpg','/images/window-stickers/2.jpg','/images/window-stickers/3.jpg'],
   },
   {

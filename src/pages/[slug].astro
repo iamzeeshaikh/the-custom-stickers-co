@@ -10,6 +10,7 @@ import CustomizationTool from '../components/CustomizationTool.astro';
 import { products, getRelatedProducts } from '../data/products';
 import { imgFull, imgThumb, imgSrcset } from '../lib/img';
 import { getInternalLinks, getCategoryFAQs } from '../data/productContent';
+import productExtras from '../data/productExtras.json';
 import { productDetails, productHeadlines } from '../data/productDetails';
 import OrderBox from '../components/OrderBox.astro';
 import { productOffer, absImage, BRAND, PRODUCTION_TEXT, SHIP_LINE, RETURNS } from '../data/order';
@@ -19,11 +20,27 @@ export async function getStaticPaths() {
 }
 
 const { product } = Astro.props;
-const related = getRelatedProducts(product.relatedSlugs).slice(0, 4);
+const related = getRelatedProducts(product.relatedSlugs).slice(0, 5);
 const links = getInternalLinks(product.slug);
-const detail = productDetails[product.slug];
-// Product-specific FAQs first (unique per page), then the category set.
-const faqs = [...(detail?.faqs ?? []), ...getCategoryFAQs(product.category, product.name)];
+const baseDetail = productDetails[product.slug];
+// Long-form extras for pages that were thin (2026-12-04): own overview, own
+// spec table (replaces the shared materials table), numbered steps, extra
+// sections and 10+ own FAQs (which then replace the shared category FAQs).
+type ProductExtra = {
+  overview?: string[];
+  table?: { heading: string; intro: string; head: string[]; rows: string[][] };
+  steps?: { heading: string; intro?: string; items: string[] };
+  sections?: { heading: string; paragraphs: string[] }[];
+  faqs?: { q: string; a: string }[];
+};
+const extra = (productExtras as Record<string, ProductExtra>)[product.slug];
+const detail = baseDetail && extra
+  ? { ...baseDetail, overview: extra.overview ?? baseDetail.overview, faqs: extra.faqs ?? baseDetail.faqs }
+  : baseDetail;
+// Product-specific FAQs first (unique per page), then the category set. A page
+// with ten or more of its own FAQs skips the generic category set.
+const ownFaqs = detail?.faqs ?? [];
+const faqs = ownFaqs.length >= 10 ? ownFaqs : [...ownFaqs, ...getCategoryFAQs(product.category, product.name)];
 
 // Vary section headings across pages so they aren't an identical template.
 // Overview heading is a hand-written, keyword-rich line per product; the
@@ -176,6 +193,36 @@ const combinedSchema = `[${productSchema},${faqSchema}]`;
             </>
           )}
 
+          {extra?.sections?.map(section => (
+            <>
+              <h2>{section.heading}</h2>
+              {section.paragraphs.map(para => <p set:html={para} />)}
+            </>
+          ))}
+
+          {extra?.steps && (
+            <>
+              <h2>{extra.steps.heading}</h2>
+              {extra.steps.intro && <p>{extra.steps.intro}</p>}
+              <ol class="content-list numbered">
+                {extra.steps.items.map(item => <li set:html={item} />)}
+              </ol>
+            </>
+          )}
+
+          {extra?.table ? (
+            <>
+              <h2>{extra.table.heading}</h2>
+              <p>{extra.table.intro}</p>
+              <table>
+                <thead><tr>{extra.table.head.map(h => <th>{h}</th>)}</tr></thead>
+                <tbody>
+                  {extra.table.rows.map(row => <tr>{row.map(cell => <td>{cell}</td>)}</tr>)}
+                </tbody>
+              </table>
+            </>
+          ) : (
+          <>
           <h2>Materials & Options for {product.name}</h2>
           <p>We offer a comprehensive range of materials and finishing options to match any application. Not sure which material is right for you? Our team will help you choose based on your use case and budget.</p>
 
@@ -197,6 +244,8 @@ const combinedSchema = `[${productSchema},${faqSchema}]`;
               <tr><td>Eco-Friendly</td><td>Sustainable brands, packaging</td><td>Indoor use</td><td>Matte, Natural</td></tr>
             </tbody>
           </table>
+          </>
+          )}
 
           <h2>Customization Options</h2>
           <p>Every {product.name.toLowerCase()} order is fully customizable. Pick your size, material and finish in the options further down this page, or tell us what you need in the quote form and we'll suggest what works best.</p>

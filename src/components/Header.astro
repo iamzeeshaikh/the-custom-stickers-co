@@ -1,5 +1,5 @@
 ---
-import { locationStates, stateUrl } from '../data/locations';
+import { locationStates, stateUrl, cityUrl } from '../data/locations';
 const navItems = [
   { label: 'Home', href: '/' },
   {
@@ -18,10 +18,14 @@ const navItems = [
   },
   {
     label: 'Locations', href: '/locations/',
-    children: [
-      ...locationStates.map((s) => ({ label: `${s.name} Stickers`, href: stateUrl(s) })),
-      { label: 'All USA Locations →', href: '/locations/' },
-    ]
+    // Every state and city page, read from locations.ts so the menu cannot
+    // drift from the pages that exist. Cities used to be two clicks deep
+    // (state page only) and nine of them sat in "Crawled - not indexed".
+    groups: locationStates.map((s) => ({
+      label: `${s.name} Stickers`,
+      href: stateUrl(s),
+      cities: s.cities.map((c) => ({ label: c.name, href: cityUrl(s, c) })),
+    })),
   },
   { label: 'About', href: '/about/' },
   { label: 'Blog', href: '/blog/' },
@@ -53,13 +57,28 @@ const navItems = [
 
       <ul class="nav-links" id="nav-links">
         {navItems.map(item => (
-          <li class={item.children ? 'has-dropdown' : ''}>
-            <a href={item.href}>{item.label} {item.children && <span class="caret">▾</span>}</a>
+          <li class={item.children || item.groups ? 'has-dropdown' : ''}>
+            <a href={item.href}>{item.label} {(item.children || item.groups) && <span class="caret">▾</span>}</a>
             {item.children && (
               <ul class="dropdown">
                 {item.children.map(child => (
                   <li><a href={child.href}>{child.label}</a></li>
                 ))}
+              </ul>
+            )}
+            {item.groups && (
+              <ul class="dropdown dropdown-wide">
+                {item.groups.map(group => (
+                  <li class="dropdown-group">
+                    <a href={group.href} class="dropdown-group-title">{group.label}</a>
+                    <ul>
+                      {group.cities.map(city => (
+                        <li><a href={city.href}>{city.label}</a></li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+                <li class="dropdown-all"><a href="/locations/">All USA Locations →</a></li>
               </ul>
             )}
           </li>
@@ -188,6 +207,18 @@ const navItems = [
     color: var(--primary);
     padding-left: 18px;
   }
+  .dropdown-wide {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(150px, 1fr));
+    gap: 4px 8px;
+    min-width: 640px;
+    left: auto;
+    right: -120px;
+  }
+  .dropdown-wide ul { list-style: none; padding: 0; margin: 0; }
+  .dropdown-wide .dropdown-group-title { font-weight: 700; color: var(--dark); }
+  .dropdown-wide ul li a { padding: 6px 14px; font-size: 13.5px; }
+  .dropdown-all { grid-column: 1 / -1; border-top: 1px solid var(--gray-200); margin-top: 4px; padding-top: 4px; }
   .nav-cta { flex-shrink: 0; }
   .nav-toggle {
     display: none;
@@ -230,6 +261,7 @@ const navItems = [
       border-radius: 8px;
       margin-top: 4px;
     }
+    .nav-links.open .dropdown-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); min-width: 0; }
     .nav-toggle { display: flex; z-index: 1001; }
     .top-bar-inner { gap: 12px; justify-content: center; font-size: 12px; }
   }

@@ -8,6 +8,7 @@ import WhatsAppButton from '../../components/WhatsAppButton.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { blogPosts, getBlogPost } from '../../data/blogPosts';
 import { imgFull, imgSrcset } from '../../lib/img';
+import { FAQ_PASS, lastmodFor, later } from '../../data/lastmod';
 
 export async function getStaticPaths() {
   return blogPosts.map((post) => ({ params: { slug: post.slug } }));
@@ -19,7 +20,11 @@ if (!post) return Astro.redirect('/blog/');
 
 const url = `https://thecustomstickers.co/blog/${post.slug}/`;
 const ogImage = post.image ?? '/images/og-default.jpg';
-const related = post.related.map((s) => getBlogPost(s)).filter(Boolean);
+// Hand-picked related posts first, then every other guide, so each post is
+// linked from every other post (with six posts, the blog index alone left
+// some guides with two inbound links).
+const relatedSlugs = [...new Set([...post.related, ...blogPosts.map((p) => p.slug)])].filter((s) => s !== post.slug);
+const related = relatedSlugs.map((s) => getBlogPost(s)).filter(Boolean).slice(0, 6);
 
 const dateFmt = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
@@ -29,7 +34,7 @@ const articleSchema = {
   headline: post.title,
   description: post.metaDescription,
   datePublished: post.date,
-  dateModified: post.date,
+  dateModified: lastmodFor(`/blog/${post.slug}/`, later(post.date, FAQ_PASS)),
   image: `https://thecustomstickers.co${ogImage}`,
   mainEntityOfPage: url,
   author: { '@type': 'Organization', name: 'The Custom Stickers' },

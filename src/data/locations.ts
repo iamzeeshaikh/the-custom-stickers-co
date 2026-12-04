@@ -575,7 +575,7 @@ export const LINK_POOL = [
 // label rather than telling the reader what the page holds.
 export const LINK_ANCHORS: Record<string, string[]> = {
   'die-cut-stickers': ['custom die-cut sticker shapes', 'custom die-cut shapes', 'stickers cut to your logo', 'borderless die-cut prints'],
-  'custom-vinyl-stickers': ['custom vinyl stickers', 'durable vinyl stickers', 'full-colour vinyl prints', 'premium vinyl stickers'],
+  'custom-vinyl-stickers': ['custom vinyl stickers', 'durable vinyl stickers', 'full-color vinyl prints', 'premium vinyl stickers'],
   'waterproof-stickers': ['waterproof stickers for outdoor use', 'weatherproof vinyl stickers', 'water- and UV-resistant stickers'],
   'custom-holographic-stickers': ['custom holographic sticker printing', 'eye-catching holographic finishes', 'rainbow holographic prints'],
   'custom-clear-stickers': ['custom clear sticker printing', 'transparent clear-label stickers', 'see-through clear stickers'],

@@ -339,7 +339,7 @@ const linkMap: Record<string, [InternalLink, InternalLink, InternalLink]> = {
   ],
   'cake-stickers': [
     { href: '/bakery-stickers/', anchor: 'custom bakery food label printing' },
-    { href: '/personalised-sweet-cone-stickers/', anchor: 'personalised candy and sweet treat labels' },
+    { href: '/personalised-sweet-cone-stickers/', anchor: 'personalized candy and sweet treat labels' },
     { href: '/packaging-labels/', anchor: 'elegant food packaging label printing' },
   ],
   'thank-you-stickers': [
@@ -373,7 +373,7 @@ const linkMap: Record<string, [InternalLink, InternalLink, InternalLink]> = {
     { href: '/packaging-labels/', anchor: 'elegant candle product label printing' },
   ],
   'christmas-candy-stickers': [
-    { href: '/personalised-sweet-cone-stickers/', anchor: 'personalised candy treat bag stickers' },
+    { href: '/personalised-sweet-cone-stickers/', anchor: 'personalized candy treat bag stickers' },
     { href: '/christmas-stickers/', anchor: 'festive Christmas sticker printing' },
     { href: '/packaging-labels/', anchor: 'holiday confectionery packaging labels' },
   ],

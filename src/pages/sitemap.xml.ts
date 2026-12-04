@@ -3,16 +3,12 @@ export const prerender = true;
 import { products } from '../data/products';
 import { blogPosts } from '../data/blogPosts';
 import { locationStates, stateUrl, cityUrl } from '../data/locations';
+import { FAQ_PASS, CITY_DEFAULT, PRODUCT_DEFAULT, lastmodFor, later } from '../data/lastmod';
 
 const BASE = 'https://thecustomstickers.co';
 
-// Stable last-modified date. Bump this only when page content is materially
-// updated. Do NOT use new Date() here — this route is prerendered, so every
-// deploy would stamp all URLs with the build date even when nothing changed,
-// which makes Google distrust the sitemap's lastmod signal. Individual pages
-// can override with their own more recent date (products via `updated`,
-// static pages via a `lastmod` field below).
-const LASTMOD = '2026-07-09';
+// Real per-page dates live in src/data/lastmod.ts (from git history).
+const LASTMOD = FAQ_PASS;
 
 const staticPages = [
   { url: '/',                          priority: '1.0', changefreq: 'weekly'  },
@@ -31,24 +27,24 @@ const staticPages = [
 
 export function GET() {
   const staticEntries = staticPages.map(p =>
-    `  <url>\n    <loc>${BASE}${p.url}</loc>\n    <lastmod>${(p as { lastmod?: string }).lastmod ?? LASTMOD}</lastmod>\n    <changefreq>${p.changefreq}</changefreq>\n    <priority>${p.priority}</priority>\n  </url>`
+    `  <url>\n    <loc>${BASE}${p.url}</loc>\n    <lastmod>${lastmodFor(p.url, LASTMOD)}</lastmod>\n    <changefreq>${p.changefreq}</changefreq>\n    <priority>${p.priority}</priority>\n  </url>`
   );
 
   const productEntries = products.map(p =>
-    `  <url>\n    <loc>${BASE}/${p.slug}/</loc>\n    <lastmod>${p.updated ?? LASTMOD}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`
+    `  <url>\n    <loc>${BASE}/${p.slug}/</loc>\n    <lastmod>${lastmodFor(`/${p.slug}/`, p.updated ?? PRODUCT_DEFAULT)}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`
   );
 
   const blogEntries = blogPosts.map(p =>
-    `  <url>\n    <loc>${BASE}/blog/${p.slug}/</loc>\n    <lastmod>${p.date}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>`
+    `  <url>\n    <loc>${BASE}/blog/${p.slug}/</loc>\n    <lastmod>${lastmodFor(`/blog/${p.slug}/`, later(p.date, FAQ_PASS))}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>`
   );
 
   const locationEntries: string[] = [
-    `  <url>\n    <loc>${BASE}/locations/</loc>\n    <lastmod>${LASTMOD}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>`,
+    `  <url>\n    <loc>${BASE}/locations/</loc>\n    <lastmod>${lastmodFor('/locations/', LASTMOD)}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>`,
   ];
   for (const state of locationStates) {
     locationEntries.push(`  <url>\n    <loc>${BASE}${stateUrl(state)}</loc>\n    <lastmod>${LASTMOD}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.75</priority>\n  </url>`);
     for (const city of state.cities) {
-      locationEntries.push(`  <url>\n    <loc>${BASE}${cityUrl(state, city)}</loc>\n    <lastmod>${LASTMOD}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.75</priority>\n  </url>`);
+      locationEntries.push(`  <url>\n    <loc>${BASE}${cityUrl(state, city)}</loc>\n    <lastmod>${lastmodFor(cityUrl(state, city), CITY_DEFAULT)}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.75</priority>\n  </url>`);
     }
   }
 
