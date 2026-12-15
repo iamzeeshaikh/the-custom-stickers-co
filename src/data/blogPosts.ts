@@ -596,6 +596,101 @@ export const blogPosts: BlogPost[] = [
     ],
     related: ["sticker-finishes-glossy-matte-and-holographic", "how-to-choose-the-right-sticker-material"],
   },
+  {
+    slug: "how-lenticular-stickers-work",
+    title: "How Lenticular Stickers Work: Flip, 3D and Motion",
+    metaTitle: "How Lenticular Stickers Work: Flip, 3D and Motion",
+    metaDescription:
+      "Learn how lenticular stickers turn one print into flip, 3D, zoom and motion effects, which lens direction each needs, and how to set up artwork that reads cleanly.",
+    excerpt:
+      "A lenticular sticker hides several images in one print and shows them one at a time as you tilt it. Here is how the lens does that and how to design for it.",
+    badge: "Sticker Basics",
+    date: "2026-12-15",
+    readTime: "8 min read",
+    intro:
+      "You have seen a sticker that switches from one picture to another as you tilt it, or one that seems to have real depth behind a flat surface. You want that effect for your brand, but the options sound confusing: flip, morph, zoom, 3D, lens count, frames. Pick the wrong effect for your artwork and you get a muddy, ghosted image that nobody can read.",
+    lead: `<p>This post explains what sits inside a lenticular sticker, how the ridged lens turns one print into several images, which effect suits which design, and the artwork habits that keep the result sharp. By the end you will know what to ask for when you order <a href="/lenticular-stickers/">custom lenticular stickers with flip or 3D effects</a>, and what to change in your files before you send them.</p>`,
+    image: "/images/glossy-stickers/1.jpg",
+    imageAlt: "Four wavy-edged glossy stickers in blue and white with bold black lettering",
+    sections: [
+      {
+        heading: "What a lenticular sticker is made of",
+        body: `<p>A lenticular sticker has two working parts. On top is a clear plastic sheet molded with rows of tiny parallel ridges. Each ridge is a long, thin lens called a lenticule. Underneath is a printed image that looks like a jumble of thin stripes if you peel the lens away. Add an adhesive and a liner and you have a sticker.</p>
+        <p>The lens sheet is usually a clear polyester such as PETG or APET, with PVC and acrylic used for some outdoor and formed jobs. The print is either applied directly to the flat back of the lens or printed on a separate synthetic sheet and laminated behind it. Both routes work. What matters is that the stripes in the print line up with the ridges in the lens to a very fine tolerance, because a tiny drift is enough to blur the effect.</p>
+        <p>That construction makes a lenticular sticker thicker and stiffer than a standard vinyl sticker. You can feel the ridges with a fingernail, and the sticker does not bend around a tight curve the way thin vinyl does. Keep that in mind when you plan where it will go.</p>`,
+      },
+      {
+        heading: "How the lens shows a different image at each angle",
+        body: `<p>Start with two or more pictures, called frames. Software slices each frame into very thin strips and weaves the strips together, so one strip from frame A sits next to one strip from frame B, then A, then B, all the way across the print. This step is called interlacing.</p>
+        <p>Each lenticule sits over one set of strips. Because the lens is curved, it only magnifies a narrow sliver of what is under it, and which sliver depends on the angle you look from. Tilt the sticker one way and every lens across the surface picks up the strips from frame A, so you see frame A. Tilt it the other way and every lens picks up frame B. Your brain assembles thousands of these slivers into one clean picture.</p>
+        <p>The effect only works along one axis. If the ridges run left to right, the image changes as you tilt the sticker toward and away from you. Turn the sticker sideways and nothing changes when you tilt it. That single fact drives most of the design decisions further down.</p>`,
+      },
+      {
+        heading: "Lens count and frame count",
+        body: `<p>Lens sheets are rated in lenses per inch, or LPI. A higher LPI means narrower ridges, a thinner sheet and a smoother look up close, which is why small pieces held in the hand use finer lenses than posters viewed across a room. The trade-off is space: every lens has to hold a strip from every frame, so a finer lens leaves less room for frames.</p>
+        <p>The usual rule of thumb is that the most frames you can fit equals the printer resolution divided by the lens count. A <a href="https://www.cgl.ucsf.edu/home/meng/docs/UsersGuide/lenticular.html" target="_blank" rel="noopener">guide from UC San Francisco on making lenticular images</a> works through the math: a 720 DPI printer and a 60 LPI lens give 12 frames. Commercial presses run at much higher resolutions, but the principle holds. More frames means smoother motion and deeper 3D, and each extra frame takes space away from the others.</p>
+        <p>You rarely need to choose the lens yourself. You choose the effect and the size, and the printer matches a lens to it. Still, knowing the trade-off explains why a 2 inch sticker cannot carry a 20 frame animation as smoothly as a large display can.</p>`,
+      },
+      {
+        heading: "The main lenticular effects compared",
+        body: `<p>Every lenticular effect is the same trick with a different number of frames and a different relationship between them. This table shows how they differ.</p>
+        <table><thead><tr><th>Effect</th><th>What you see</th><th>Frames</th><th>Lens direction</th></tr></thead><tbody><tr><td>Flip</td><td>One image swaps for a completely different one</td><td>2, sometimes 3</td><td>Ridges horizontal, tilt top to bottom</td></tr><tr><td>Morph</td><td>One image gradually turns into another</td><td>Several in between</td><td>Ridges horizontal</td></tr><tr><td>Zoom</td><td>An object seems to grow or shrink</td><td>Several</td><td>Ridges horizontal</td></tr><tr><td>Motion</td><td>A short animation, like a wave or a step</td><td>Several to many</td><td>Ridges horizontal</td></tr><tr><td>3D depth</td><td>Layers float in front of and behind the surface</td><td>Many</td><td>Ridges vertical, view side to side</td></tr></tbody></table>
+        <p>Flip is the safe pick for a first order. It is the easiest effect to read at a glance, it works with simple logo and message artwork, and with only two frames each image gets the most room under the lens. 3D is the most striking, but it needs layered artwork and suffers most on very small sizes.</p>`,
+      },
+      {
+        heading: "Why lens direction changes the result",
+        body: `<p>For flip, morph, zoom and motion, you want both of your eyes to see the same frame at the same time. If the ridges run vertically, your left and right eyes sit at slightly different angles to the lens and can each catch a different frame. The result is a doubled, flickering image. Running the ridges horizontally fixes that, so the change happens as the viewer tilts the sticker toward them or walks past it while looking up or down at it.</p>
+        <p>3D needs the opposite. Depth comes from each eye seeing a slightly different view, the same way your eyes see the real world. So the ridges must run vertically, and the viewer sees depth without moving at all, with a little extra parallax as they shift side to side.</p>
+        <p>Think about how people will meet the sticker. On a product box on a shelf, shoppers walk past side to side, which suits 3D. On a laptop lid or a card held in the hand, people naturally tilt it toward themselves, which suits a flip.</p>`,
+      },
+      {
+        heading: "Ghosting and how to design around it",
+        body: `<p>Ghosting is a faint trace of one frame showing through another. Some ghosting is normal with lenticular printing, because a lens never isolates one strip perfectly. It shows most when two frames are very different in brightness: a white message on black flipping to black text on white will almost always leave a shadow of each in the other.</p>
+        <p>Lighting matters too. A single bright light from above or behind the viewer makes the effect crisp, while flat, diffused light from every direction tends to wash frames together. You cannot control where a customer stands, but you can design artwork that tolerates it.</p>`,
+        bullets: [
+          "Keep the same background color, or close tones, across all frames so only the subject changes.",
+          "Avoid flipping between pure black and pure white areas in the same spot.",
+          "Move text into a different position in each frame rather than stacking two messages in one place.",
+          "Use bold, simple shapes. Hairlines and small type break up when they are sliced into strips.",
+          "Put anything that must always be readable, such as a logo or URL, in the same place on every frame.",
+        ],
+      },
+      {
+        heading: "Setting up artwork for a lenticular sticker",
+        body: `<p>You supply the separate frames. The printer does the slicing and interlacing, so do not try to interlace the file yourself. Here is the order that works:</p>
+        <ol><li>Pick one effect and write down what the viewer should see at each angle, frame by frame.</li><li>Build every frame at the same size, with the same canvas and the same bleed, so they align exactly.</li><li>Keep fixed elements such as a logo on a locked layer that sits in the same spot in every frame.</li><li>For 3D, keep foreground, middle and background on separate layers, and say which layer should sit at the surface.</li><li>Set a simple outline for the cut. Lenticular stock is stiff, so smooth rounded shapes cut and apply better than fine spikes.</li><li>Check that text is large and heavy enough to survive slicing, then export each frame as its own high-resolution file.</li><li>Ask for a video or a physical sample of the proof, because a flat screen image cannot show the effect.</li></ol>
+        <p>File formats, resolution and bleed follow our standard <a href="/artwork-guidelines/">sticker artwork file guidelines</a>, so start there and then apply the frame rules above.</p>`,
+      },
+      {
+        heading: "Lenticular or holographic: which effect fits",
+        body: `<p>Both stickers change as you move, so buyers often compare them. They work in completely different ways. A holographic sticker uses a rainbow film that splits light into color as you tilt it, and your artwork is printed on top. The shimmer is the same pattern everywhere. A lenticular sticker shows your own pictures, so it can tell a short story: before and after, a product and its logo, a character that waves.</p>
+        <p>Choose lenticular when the change itself is the message. Choose <a href="/custom-holographic-stickers/">rainbow holographic vinyl stickers</a> when you want shine and color on a design that should read the same from every angle. Holographic stickers are also thinner and more flexible, so they suit curved bottles and laptops with rounded edges better than a lenticular lens does.</p>`,
+      },
+      {
+        heading: "Where lenticular stickers work best",
+        body: `<p>Because the lens is a rigid plastic sheet, lenticular stickers belong on flat or nearly flat, smooth surfaces. Good homes include product boxes, phone cases, notebooks, laptop lids, shelf displays and collector cards. A gentle curve, like a wide jar, is usually fine. A tight curve, like a slim bottle or a lip balm tube, bends the lens and distorts the effect, and the stiff edges tend to lift.</p>
+        <p>Surface texture matters as well. Rough, powder-coated or fabric surfaces give the adhesive little to grab. If your sticker has to live on a curved or textured surface, a flexible vinyl from our <a href="/sticker-materials/">guide to sticker material options</a> is usually the better call, with the movement saved for a flat panel elsewhere on the product.</p>`,
+      },
+      {
+        heading: "What to decide before you order",
+        body: `<p>Settle four things first: the effect you want, the size, the surface it goes on and how people will hold or pass it. Then build your frames using the rules above and keep fixed elements in one place. If you are unsure whether your design suits a flip or 3D, send the frames along with a short note on where the sticker will be used through a <a href="/get-a-quote/">custom quote request for lenticular stickers</a>, and we can suggest the effect and lens that fit.</p>`,
+      },
+    ],
+    faq: [
+      { q: "Are lenticular stickers the same as 3D stickers?", a: "Not always. 3D is one lenticular effect, but many products sold as 3D stickers are actually flip or motion lenticulars, or raised domed stickers with no lens at all. Ask whether the sticker shows real depth or switches between images." },
+      { q: "Why does my lenticular proof look flat on screen?", a: "A screen shows one frame or a flattened mix of frames, so the movement cannot appear. The effect only exists once the interlaced print sits under a physical lens. A short video of a printed sample is the best way to judge it." },
+      { q: "How many images can a flip sticker show?", a: "Two is the standard and gives the cleanest result. Three is possible on larger stickers, but each extra image shares the space under every lens, so the images get softer and ghosting increases." },
+      { q: "Can a lenticular sticker go outside?", a: "Some lens plastics handle outdoor use better than others, and sun and heat can affect both the print and the adhesive over time. Tell your printer the sticker will be used outdoors so the lens and adhesive can be chosen to suit." },
+      { q: "Are lenticular stickers waterproof?", a: "The plastic lens face sheds water well, so splashes and wiping are not a problem. The weak point is the edge, where water can work under the adhesive if the sticker is soaked often. Dishwashers and long soaking are best avoided." },
+      { q: "Can I use a photo in a lenticular sticker?", a: "Yes. Photos work well for flip and morph effects, as long as they are sharp and high resolution. For 3D, a single flat photo has no depth information, so it has to be cut into layers or shot as a series from different angles." },
+      { q: "Do lenticular stickers work on a laptop?", a: "Yes, on a flat lid they work well and are a popular choice. Keep them away from hinges and vents, and allow for the extra thickness if the laptop goes into a tight sleeve." },
+      { q: "Why do I see two images at once on a cheap lenticular?", a: "That is ghosting. It usually comes from artwork that swaps strong black and white areas in the same spot, or from the print and lens sitting slightly out of alignment. Matching backgrounds across frames reduces it a lot." },
+      { q: "What is the difference between motion and morph?", a: "Motion shows a sequence of poses, like a hand waving or a ball bouncing. Morph blends one picture gradually into a different one, such as a product turning into a logo. Both use several frames and the same lens direction." },
+      { q: "Can lenticular stickers be cut to a custom shape?", a: "Yes, they can be die cut to a shape. Because the lens is stiff, smooth curves and rounded corners cut and apply more cleanly than thin points or deep inner notches." },
+      { q: "Can I write on a lenticular sticker?", a: "Not easily. The ridged surface breaks up pen strokes and most inks bead on the plastic. If you need a name or number on each sticker, ask for it to be printed as part of the artwork instead." },
+    ],
+    related: ["holographic-stickers-vs-security-hologram-labels", "sticker-finishes-glossy-matte-and-holographic"],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
