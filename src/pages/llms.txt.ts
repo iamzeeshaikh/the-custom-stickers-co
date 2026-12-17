@@ -44,7 +44,7 @@ export function GET() {
   lines.push('- Turnaround: 3-5 business days production, 1-3 days US delivery');
   lines.push('- Proofing: free full-color digital proof before every print run');
   lines.push('- Ordering: request a quote at ' + BASE + '/get-a-quote/ (no fixed price list; pricing depends on size, material, and quantity)');
-  lines.push('- Contact: info@thecustomstickers.co · +1 (503) 358-0443');
+  lines.push('- Contact: info@thecustomstickers.co · +1 (503) 461-4788');
   lines.push('- Service area: ships nationwide across the US');
   lines.push('');
 
