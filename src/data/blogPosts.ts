@@ -691,6 +691,97 @@ export const blogPosts: BlogPost[] = [
     ],
     related: ["holographic-stickers-vs-security-hologram-labels", "sticker-finishes-glossy-matte-and-holographic"],
   },
+  {
+    slug: "how-to-choose-sticker-sizes",
+    title: "Sticker Sizes Explained: How to Pick the Right One",
+    metaTitle: "Sticker Sizes Explained: How to Pick the Right One",
+    metaDescription:
+      "How to choose sticker sizes for laptops, bottles, packaging, cars and windows, with common dimensions, reading distance rules and a simple test before ordering.",
+    excerpt:
+      "Too small and nobody can read it, too big and it will not fit the surface. Here is how to measure, test and choose the right sticker size.",
+    badge: "Sizing",
+    date: "2026-12-23",
+    readTime: "8 min read",
+    intro:
+      "Most sticker sizing mistakes only show up after the order arrives: a logo that looks fine on screen turns into a smudge at 1 inch, or a bumper sticker that seemed huge in the file is unreadable from the next car back. The artwork was fine. The size was not.",
+    lead: `<p>This post walks through how to measure the surface first, the common sticker sizes and what each one suits, how far away people can read your text, and how size changes the artwork and cut. If you want the full menu of shapes, materials and finishes alongside size, our page of <a href="/sticker-printing-options/">sticker printing options and sizes</a> lays them out in one place.</p>`,
+    image: "/images/custom-square-stickers/1.jpg",
+    imageAlt: "Four square custom stickers in blue and gold with peeled corners on a gray surface",
+    sections: [
+      {
+        heading: "Start with the surface, not the artwork",
+        body: `<p>The most common sizing error is choosing a number that sounds right, like 3 inches, without checking where the sticker will actually go. A sticker has to fit a flat area on a real object, and that area is usually smaller than you think once you account for edges, seams, hinges and curves.</p>
+        <p>Here is the sequence we would follow for any new sticker:</p>
+        <ol><li>Pick the exact object the sticker goes on: the jar, the mailer box lid, the laptop, the rear window.</li><li>Measure the largest flat or gently curved area with a ruler or tape, in inches, and write down both width and height.</li><li>Subtract about 0.25 inch from each side so the sticker does not sit on an edge, seam or rim where it will lift first.</li><li>Decide what has to be readable on the sticker, such as a brand name, a web address or a phone number.</li><li>Check that the smallest of those elements will still be readable at that size and at the distance people will see it from (more on that below).</li><li>Print a paper mockup at 100 percent scale, cut it out and tape it to the object before you commit.</li></ol>
+        <p>That last step takes five minutes and catches most problems. A printed square on the actual bottle tells you more than any screen preview.</p>`,
+      },
+      {
+        heading: "Common sticker sizes and what they suit",
+        body: `<p>There is no single standard sticker size, but certain dimensions come up again and again because they fit everyday objects well. Use these as a starting point, then adjust to your measurements.</p>
+        <table><thead><tr><th>Size</th><th>Typical uses</th><th>Notes</th></tr></thead><tbody><tr><td>1 to 1.5 inch</td><td>Seals, envelope closures, price dots, small jar lids</td><td>Logo or one or two words only</td></tr><tr><td>2 inch</td><td>Packaging accents, thank-you stickers, favors, kids' rewards</td><td>Room for a logo plus a short line</td></tr><tr><td>3 inch</td><td>Laptop, water bottle, notebook and giveaway stickers</td><td>The safe pick for most brand logo stickers</td></tr><tr><td>4 inch</td><td>Larger product labels, mailer boxes, hard cases</td><td>Good for designs with detail or text</td></tr><tr><td>5 to 6 inch</td><td>Storefront door stickers, cooler lids, toolboxes</td><td>Reads from across a room</td></tr><tr><td>3 x 11.5 inch</td><td>Bumper stickers</td><td>Classic bumper strip; 3 x 10 inch also common</td></tr><tr><td>8 inch and up</td><td>Windows, walls, vehicle sides, signage</td><td>Plan around the reading distance</td></tr></tbody></table>
+        <p>When a size is quoted as one number for a die-cut shape, it usually means the longest side. A 3 inch die-cut star is 3 inches from tip to tip, so the actual printed area is smaller than a 3 inch square. Keep that in mind when you compare shapes.</p>`,
+      },
+      {
+        heading: "Small stickers from 1 to 2 inches",
+        body: `<p>Small stickers are where good artwork most often fails. A 1.5 inch circle gives you a printable area about the size of a large coin, and fine lines, gradients and long taglines simply disappear. At this size, think of the sticker as a stamp: one mark, high contrast, nothing else.</p>
+        <p>Small round stickers do a lot of work in packaging, sealing tissue paper, closing a bakery bag or adding a brand mark to a plain lid. For those jobs, <a href="/1-5-inch-round-stickers/">1.5 inch round stickers</a> are a sensible default because they fit most jar lids and bag folds without wrapping over an edge.</p>
+        <ul><li>Use your simplest logo version, often the icon without the wordmark.</li><li>Keep any text to a few words and avoid thin or condensed fonts.</li><li>Leave a clear margin inside the edge so nothing important gets trimmed.</li><li>Choose kiss-cut on a backing sheet if the shape has spikes or thin points.</li></ul>
+        <p>If you need a web address or ingredients on the sticker, you have outgrown 1.5 inches. Move to 2 or 3 inches, or use a rectangle that matches the space better.</p>`,
+      },
+      {
+        heading: "Laptop, water bottle and phone stickers",
+        body: `<p>Personal item stickers sit in the 2 to 4 inch range, and 3 inches is the size we would point most people toward. A 13 inch laptop lid is roughly 12 by 8.5 inches, so a 3 inch sticker reads clearly without taking over, and it leaves room for the owner's other stickers. Go to 4 inches only if the design is the main event on the lid. For laptop runs, <a href="/custom-laptop-stickers/">custom laptop stickers in removable vinyl</a> are worth considering because they come off without leaving a sticky film.</p>
+        <p>Water bottles are trickier because they curve. A bottle about 3 inches across has a circumference of roughly 9.4 inches, so a 3 inch wide sticker wraps around about a third of it. That works fine with flexible vinyl. Much wider than that and the edges start fighting the curve, and you may see lifting along the sides. On narrow bottles, a taller and slimmer sticker often fits better than a square one.</p>
+        <p>Phone cases are the smallest canvas here. Measure the flat area below the camera bump on your own case, because it varies a lot between models. On most phones that space is only a few inches tall, so 2 inch stickers are usually the comfortable maximum.</p>`,
+      },
+      {
+        heading: "Bumper, car and window stickers",
+        body: `<p>Vehicle and window stickers are read from a distance, often while someone is moving, so size has to follow the message rather than the other way around. The classic bumper strip is 3 by 11.5 inches, with 3 by 10 inches a common alternative. The long shape exists because modern bumpers and tailgates have a narrow flat band, and a wide, short layout fits it.</p>
+        <p>The strip is also a hard limit on wording. At 3 inches tall you get one line of large text or two lines of medium text, and that is it. If your slogan needs three lines, shorten the slogan instead of shrinking the type. For this format, our <a href="/bumper-stickers/">bumper sticker printing</a> options are set up for that long horizontal layout.</p>
+        <p>Rear and side windows give you more room. Measure the glass inside the black dotted border at the edges, since stickers do not sit well on that textured band. Shop windows and doors can take much larger graphics, but door stickers placed at eye level, roughly 4.5 to 5.5 feet from the ground, are the ones people actually read as they walk in.</p>`,
+      },
+      {
+        heading: "How far away can people read your sticker?",
+        body: `<p>Text height decides readability, not overall sticker size. A huge sticker with small text still fails. The sign industry has studied this carefully, and the numbers translate well to stickers.</p>
+        <p>The <a href="https://usscfoundation.org/wp-content/uploads/2018/03/USSC-Guideline-Standards-for-On-Premise-Signs-2018.pdf" target="_blank" rel="noopener">United States Sign Council Foundation guideline standards</a> describe a legibility index: the distance in feet at which each inch of capital letter height can be read. The guideline gives an average value of 30, meaning a 1 inch capital letter reads from about 30 feet in good conditions. It also notes that all-caps text needs about 15 percent more height to read as well as mixed case, and that real driving conditions cut legibility well below test track results.</p>
+        <p>For stickers, we would treat 30 feet per inch as a best case and plan for less. Some practical examples:</p>
+        <ul><li>Bumper sticker text 1.5 inches tall: readable at roughly 45 feet in ideal conditions, much less in traffic.</li><li>A web address 0.5 inch tall on a window: about 15 feet at best, so it suits a door, not a highway-facing window.</li><li>Laptop or bottle stickers: read from 2 to 6 feet away, so even 0.25 inch text works.</li></ul>
+        <p>On small printed stickers, text is measured in points, and 1 point is 1/72 of an inch. We would keep anything people need to read at 6 point or larger, and 8 point is the safer floor for thin fonts or light colors on a dark background.</p>`,
+      },
+      {
+        heading: "How size changes your artwork and cut",
+        body: `<p>Changing size is not just scaling the file up or down. Raster images such as PNG and JPG need enough pixels for the final print size. At 300 DPI, a 3 inch sticker needs an image at least 900 pixels across, and a 6 inch sticker needs 1,800 pixels. A logo pulled from a website at 400 pixels wide will look soft at anything over about 1.3 inches. Vector files avoid this problem completely because they scale to any size without losing sharpness.</p>
+        <p>The cut also matters more as stickers get smaller. A 0.125 inch bleed and a 0.125 inch safe zone take a much bigger share of a 1 inch sticker than of a 4 inch one, so small designs need to sit well inside the edge. Our <a href="/artwork-guidelines/">artwork setup guidelines for stickers</a> cover resolution, bleed and safe zones in detail.</p>
+        <p>Going up in size has its own catch. Large stickers show every flaw in a low-resolution image, and they need more care to apply without bubbles. Anything over about 6 inches is easier to place with the wet application method or a squeegee and a second pair of hands.</p>`,
+      },
+      {
+        heading: "Mistakes that come from guessing the size",
+        body: `<p>Most sizing problems fall into a handful of patterns, and all of them are avoidable with a ruler and a printout.</p>
+        <ul><li><strong>Sizing from the screen.</strong> A logo filling a monitor feels big. Printed at 2 inches, it may not be. Always view at actual size.</li><li><strong>Ignoring curves.</strong> Flat measurements on a round jar or bottle overestimate the usable area. Measure the flat band, not the full circumference.</li><li><strong>Fitting too much text.</strong> If you need to shrink the type below 6 point to make everything fit, cut words instead.</li><li><strong>Forgetting the packaging.</strong> A sticker meant to seal a box flap needs to overlap both sides, so measure across the seam.</li><li><strong>One size for every use.</strong> A 3 inch logo sticker for laptops and a 1.5 inch seal for packaging are often better as two separate runs than one compromise size.</li></ul>`,
+      },
+      {
+        heading: "Before you place your order",
+        body: `<p>Take your measurements, print a mockup at 100 percent and tape it on the real object. Check it from the distance people will actually see it. If the text is hard to read at arm's length on a small sticker, or from the curb on a window sticker, go bigger or say less.</p>
+        <p>If you are stuck between two sizes, the larger one is usually the better call for anything read at a distance, and the smaller one for seals and packaging accents where the sticker should not dominate. Unusual dimensions are normal in custom printing, so do not force your design into a size that does not fit.</p>
+        <p>Once you know the size, material and quantity, you can <a href="/get-a-quote/">request a custom quote for stickers</a> and the proof will show your artwork at the exact dimensions before anything is printed.</p>`,
+      },
+    ],
+    faq: [
+      { q: "What is the most popular sticker size?", a: "Three inches is the most common size for logo, laptop and giveaway stickers. It is large enough to read a brand name clearly and small enough to fit most personal items and packaging." },
+      { q: "How are die-cut sticker sizes measured?", a: "A die-cut size usually refers to the longest dimension of the shape, measured across its widest point. The other dimension follows your design's proportions, so a tall, narrow logo at 3 inches may only be 1.5 inches wide." },
+      { q: "What size sticker fits on a water bottle?", a: "For most standard bottles, 2 to 3 inches works well. Larger stickers can be used on wide bottles, but very wide designs struggle with the curve, so a taller, narrower shape often fits better." },
+      { q: "What size should a product label sticker be?", a: "Measure the flat face of the container and leave a small margin on every side. Jars and lids often take 2 to 3 inch circles, while boxes and bags can take rectangles of 3 by 4 inches or more." },
+      { q: "Can I order a sticker in a size that is not listed?", a: "Yes. Custom sizes are normal for printed stickers. Give the exact width and height you need when you request a quote, and the proof will show the design at those dimensions." },
+      { q: "Will my logo look blurry if I make the sticker bigger?", a: "It depends on the file. Vector files stay sharp at any size, but raster images need about 300 pixels per inch of final print size. A small web logo stretched to 4 inches will look soft." },
+      { q: "What size is a standard bumper sticker?", a: "The classic size is 3 by 11.5 inches, and 3 by 10 inches is also very common. Both fit the narrow flat band found on most bumpers and tailgates." },
+      { q: "How small can text be on a sticker?", a: "For anything people need to read up close, keep text at 6 point or larger, and use 8 point for thin fonts or light text on dark colors. Text read from a distance needs to be far larger, based on how far away the viewer stands." },
+      { q: "Should a packaging seal sticker be round or rectangular?", a: "Round stickers are the classic choice for sealing tissue paper and bag folds. Rectangles work better across a box seam because they cover more of the flap on both sides." },
+      { q: "Do bigger stickers stick better?", a: "Not by themselves. Adhesion depends more on the material, the surface and how well it was cleaned. Very large stickers are actually harder to apply without bubbles, so they need more care during application." },
+      { q: "How do I check the size before ordering?", a: "Print your design on plain paper at 100 percent scale, cut it to shape and tape it to the actual object. Look at it from the distance where people will see it, then adjust before you approve the proof." },
+      { q: "Is it better to order one size or several?", a: "If the stickers have different jobs, such as laptop giveaways and packaging seals, separate sizes usually work better. One compromise size tends to be too big for one use and too small for the other." },
+    ],
+    related: ["die-cut-vs-kiss-cut-stickers", "how-to-choose-the-right-sticker-material"],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
